@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "recall_at_k_mean": 0.95,
+    "hit_at_k_mean": 1.0,
+    "mrr_mean": 0.9667,
+    "ndcg_at_k_mean": 1.6206,
+    "latency_ms_mean": 928.265,
+    "cases": 20,
+    "failed_cases": 0
+  },
+  "config": {
+    "name": "3_hybrid",
+    "description": "向量 + BM25 经 RRF 融合，不开精排",
+    "mode": "hybrid",
+    "rerank": false,
+    "top_k": 5,
+    "include_context": false,
+    "concurrency": 3,
+    "with_ragas": false
+  }
+}

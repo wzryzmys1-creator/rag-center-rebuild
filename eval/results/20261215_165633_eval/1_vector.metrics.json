@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "recall_at_k_mean": 0.9167,
+    "hit_at_k_mean": 1.0,
+    "mrr_mean": 0.95,
+    "ndcg_at_k_mean": 0.9286,
+    "latency_ms_mean": 683.565,
+    "cases": 20,
+    "failed_cases": 0
+  },
+  "config": {
+    "name": "1_vector",
+    "description": "只走向量召回（基线）",
+    "mode": "vector",
+    "rerank": false,
+    "top_k": 5,
+    "include_context": false,
+    "concurrency": 3,
+    "with_ragas": false
+  }
+}

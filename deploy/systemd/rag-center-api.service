@@ -1,0 +1,20 @@
+[Unit]
+Description=RAG Center API (FastAPI / uvicorn)
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+# 部署目录，按实际情况改
+WorkingDirectory=/opt/rag-center
+ExecStart=/opt/rag-center/.venv/bin/python scripts/serve.py
+Environment=PYTHONUNBUFFERED=1
+# 崩了自动拉起
+Restart=always
+RestartSec=3
+# 日志走 journald，用 journalctl -u rag-center-api -f 查看
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

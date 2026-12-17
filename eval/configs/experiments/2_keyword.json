@@ -1,0 +1,8 @@
+{
+  "name": "2_keyword",
+  "description": "只走 BM25 关键词召回",
+  "mode": "keyword",
+  "rerank": false,
+  "top_k": 5,
+  "with_ragas": true
+}

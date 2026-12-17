@@ -1,0 +1,8 @@
+{
+  "name": "4_hybrid_rerank",
+  "description": "RRF 融合 + qwen3-rerank 精排",
+  "mode": "hybrid",
+  "rerank": true,
+  "top_k": 5,
+  "with_ragas": true
+}

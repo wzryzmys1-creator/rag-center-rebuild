@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "recall_at_k_mean": 0.85,
+    "hit_at_k_mean": 0.95,
+    "mrr_mean": 0.95,
+    "ndcg_at_k_mean": 1.8152,
+    "latency_ms_mean": 371.735,
+    "cases": 20,
+    "failed_cases": 0
+  },
+  "config": {
+    "name": "2_keyword",
+    "description": "只走 BM25 关键词召回",
+    "mode": "keyword",
+    "rerank": false,
+    "top_k": 5,
+    "include_context": false,
+    "concurrency": 3,
+    "with_ragas": false
+  }
+}

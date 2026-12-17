@@ -1,0 +1,18 @@
+[Unit]
+Description=RAG Center Celery Worker (indexing)
+After=network.target docker.service rag-center-api.service
+Wants=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/rag-center
+# Linux 下用默认的 prefork；2C4G 机器给 2 个并发足够，别把内存吃满
+ExecStart=/opt/rag-center/.venv/bin/celery -A app.celery_app worker --loglevel=info --concurrency=2
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

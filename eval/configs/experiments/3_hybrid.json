@@ -1,0 +1,8 @@
+{
+  "name": "3_hybrid",
+  "description": "向量 + BM25 经 RRF 融合，不开精排",
+  "mode": "hybrid",
+  "rerank": false,
+  "top_k": 5,
+  "with_ragas": true
+}

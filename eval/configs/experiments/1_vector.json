@@ -1,0 +1,8 @@
+{
+  "name": "1_vector",
+  "description": "只走向量召回（基线）",
+  "mode": "vector",
+  "rerank": false,
+  "top_k": 5,
+  "with_ragas": true
+}

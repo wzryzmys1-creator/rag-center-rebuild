@@ -1,0 +1,58 @@
+[project]
+name = "rag-center-rebuild"
+version = "0.1.0"
+description = "RAG 能力中心（从零重写版）"
+requires-python = ">=3.11"
+dependencies = [
+  # Web 框架与 ASGI 服务器
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  # 配置：数据结构 + 读 .env 的能力
+  "pydantic>=2.8.0",
+  "pydantic-settings>=2.4.0",
+  # ORM 与 PostgreSQL 驱动（psycopg3，支持异步）
+  # [asyncio] 是为了装 greenlet：扩展异步引擎必需
+  "sqlalchemy[asyncio]>=2.0.0",
+  "psycopg[binary]>=3.2.0",
+  # 向量扩展的 Python 端
+  "pgvector>=0.3.0",
+  # 异步 HTTP 客户端（调 embedding / Elasticsearch / rerank）
+  "httpx>=0.27.0",
+  # 任务队列（broker 用 redis）
+  "celery[redis]>=5.4.0",
+  "redis>=5.0.0",
+  # 数据库迁移
+  "alembic>=1.13.0",
+  # 文件上传（multipart/form-data）与文档解析
+  "python-multipart>=0.0.9",
+  "pypdf>=4.0.0",
+  "python-docx>=1.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.6.0",
+]
+# 评测用的语义判分（依赖较重，按需安装：pip install -e ".[eval]"）
+eval = [
+  "ragas>=0.4.4",
+  "pandas>=2.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+exclude = ["migrations*", "tests*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]

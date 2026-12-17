@@ -1,0 +1,52 @@
+{
+  "dataset": {
+    "name": "rebuild_golden",
+    "version": "v1",
+    "kb_id": "e7b4d8d6-65ff-43db-8b75-41e9f0d5cc47",
+    "cases": 20,
+    "corpus_hash": "2d29497dab63"
+  },
+  "experiments": [
+    {
+      "name": "1_vector",
+      "description": "只走向量召回（基线）",
+      "mode": "vector",
+      "rerank": false,
+      "top_k": 5,
+      "include_context": false,
+      "concurrency": 3,
+      "with_ragas": true
+    },
+    {
+      "name": "2_keyword",
+      "description": "只走 BM25 关键词召回",
+      "mode": "keyword",
+      "rerank": false,
+      "top_k": 5,
+      "include_context": false,
+      "concurrency": 3,
+      "with_ragas": true
+    },
+    {
+      "name": "3_hybrid",
+      "description": "向量 + BM25 经 RRF 融合，不开精排",
+      "mode": "hybrid",
+      "rerank": false,
+      "top_k": 5,
+      "include_context": false,
+      "concurrency": 3,
+      "with_ragas": true
+    },
+    {
+      "name": "4_hybrid_rerank",
+      "description": "RRF 融合 + qwen3-rerank 精排",
+      "mode": "hybrid",
+      "rerank": true,
+      "top_k": 5,
+      "include_context": false,
+      "concurrency": 3,
+      "with_ragas": true
+    }
+  ],
+  "created_at": "20261215_180357"
+}

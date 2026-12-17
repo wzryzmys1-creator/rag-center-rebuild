@@ -1,0 +1,25 @@
+{
+  "summary": {
+    "recall_at_k_mean": 0.9833,
+    "hit_at_k_mean": 1.0,
+    "mrr_mean": 1.0,
+    "ndcg_at_k_mean": 0.9568,
+    "latency_ms_mean": 1410.865,
+    "cases": 20,
+    "failed_cases": 0,
+    "context_recall": 0.9333,
+    "context_precision": 0.9144,
+    "ragas_valid_cases": 20,
+    "ragas_total_cases": 20
+  },
+  "config": {
+    "name": "4_hybrid_rerank",
+    "description": "RRF 融合 + qwen3-rerank 精排",
+    "mode": "hybrid",
+    "rerank": true,
+    "top_k": 5,
+    "include_context": false,
+    "concurrency": 3,
+    "with_ragas": true
+  }
+}

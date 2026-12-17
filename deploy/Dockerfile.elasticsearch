@@ -1,0 +1,5 @@
+FROM docker.elastic.co/elasticsearch/elasticsearch:8.17.10
+
+# 中文分词插件：没有它，BM25 会把整段中文当成一个 token，关键词召回形同虚设
+RUN bin/elasticsearch-plugin install --batch \
+    https://get.infini.cloud/elasticsearch/analysis-ik/8.17.10

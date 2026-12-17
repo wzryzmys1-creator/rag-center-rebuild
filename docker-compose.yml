@@ -1,0 +1,54 @@
+# 只跑中间件，应用直接在宿主机用 .venv 跑（调试方便）。
+# 端口与老项目（5432/6379/9200）错开，避免冲突。
+# 数据放在命名卷里：docker compose down 不删数据，加 -v 才会删。
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: rebuild-postgres
+    environment:
+      POSTGRES_DB: rag_center_rebuild
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - rebuild_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rag_center_rebuild"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: rebuild-redis
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  elasticsearch:
+    # 这个镜像由原项目的 Dockerfile.elasticsearch 构建（带 IK 分词），本机已有
+    image: rag-center-elasticsearch:8.17.10-ik
+    container_name: rebuild-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9201:9200"
+    volumes:
+      - rebuild_esdata:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9200 >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  rebuild_pgdata:
+  rebuild_esdata:
